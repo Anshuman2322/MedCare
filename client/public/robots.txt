@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# The inquiry form is a step-by-step form, not content for search results.
+Disallow: /inquiry/
 
 Sitemap: https://www.cureneed.com/sitemap.xml

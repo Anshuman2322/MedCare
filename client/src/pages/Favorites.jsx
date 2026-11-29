@@ -108,7 +108,7 @@ export default function Favorites() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <SEO title="Your Favorites" description="Medicines you saved to request later on CureNeed." path="/favorites" />
+      <SEO title="Your Favorites" description="Medicines you saved to request later on CureNeed." path="/favorites" noindex />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <header className="mb-6">

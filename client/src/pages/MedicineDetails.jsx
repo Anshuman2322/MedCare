@@ -6,6 +6,8 @@ import { useCurrency } from '../store/useStore.jsx';
 import { formatPrice } from '../utils/currency';
 import InquiryModal from '../components/InquiryModal.jsx';
 import SEO from '../components/SEO.jsx';
+import { Helmet } from 'react-helmet-async';
+import { SITE_URL } from '../utils/inquiryPdf.js';
 import NotFound from './NotFound.jsx';
 import { fetchMedicine, fetchMedicines } from '../api/medicines';
 import { withCloudinaryTransform } from '../utils/medicineDisplay.js';
@@ -16,6 +18,48 @@ import RequestModal from '../components/request/RequestModal.jsx';
 import { addToCart } from '../store/cartStore.js';
 import ProductReviews from '../components/reviews/ProductReviews.jsx';
 import Stars from '../components/reviews/Stars.jsx';
+
+// Product + breadcrumb data for Google (name, image, listed USD price,
+// availability and, when the product has real reviews, its rating).
+function productStructuredData({ medicine, slug, image, price, available, category }) {
+  const url = `${SITE_URL}/medicine/${slug}`;
+  const absoluteImage = image && image.startsWith('/') ? `${SITE_URL}${image}` : image;
+  const product = {
+    '@type': 'Product',
+    name: medicine.name,
+    url,
+    sku: slug,
+    ...(absoluteImage ? { image: [absoluteImage] } : {}),
+    ...(medicine.description ? { description: String(medicine.description).slice(0, 500) } : {}),
+    ...(medicine.brand ? { brand: { '@type': 'Brand', name: medicine.brand } } : {}),
+    ...(medicine.manufacturer ? { manufacturer: { '@type': 'Organization', name: medicine.manufacturer } } : {}),
+    ...(category && category !== 'Uncategorized' ? { category } : {}),
+    ...(Number(price) > 0
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url,
+            price: Number(price).toFixed(2),
+            priceCurrency: 'USD',
+            availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            seller: { '@type': 'Organization', name: 'CureNeed', url: `${SITE_URL}/` },
+          },
+        }
+      : {}),
+    ...(Number(medicine.reviewCount) > 0 && Number(medicine.rating) > 0
+      ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: Number(medicine.rating).toFixed(1), reviewCount: Number(medicine.reviewCount) } }
+      : {}),
+  };
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/shop` },
+      { '@type': 'ListItem', position: 3, name: medicine.name, item: url },
+    ],
+  };
+  return { '@context': 'https://schema.org', '@graph': [product, breadcrumb] };
+}
 
 function truncate(text, max) {
   const clean = String(text || '').trim();
@@ -287,6 +331,20 @@ export default function MedicineDetails() {
         path={`/medicine/${slug}`}
         type="product"
       />
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            productStructuredData({
+              medicine,
+              slug,
+              image: withCloudinaryTransform(mainImage, 1200),
+              price: resolvedPrice,
+              available,
+              category: primaryCategory,
+            })
+          )}
+        </script>
+      </Helmet>
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-8">
         <div className="rounded-2xl bg-white shadow-sm border border-gray-100 p-4 sm:p-8 lg:p-10 space-y-8 sm:space-y-10">
           <Link to="/shop" className="inline-flex items-center text-sm text-emerald-700 hover:text-emerald-900">

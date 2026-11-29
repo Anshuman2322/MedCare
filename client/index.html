@@ -2,12 +2,99 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CureNeed</title>
+
+    <!--
+      Search engines and link previews (WhatsApp, Facebook, X, LinkedIn) read these
+      before any JavaScript runs. Tags marked data-static-seo are removed by
+      src/main.jsx when the app starts and components/SEO.jsx then sets the right
+      ones for each page, so there are never two titles, descriptions or canonicals. The site's address is https://www.cureneed.com
+      (cureneed.com redirects there), so every URL below uses it.
+    -->
+    <title data-static-seo>CureNeed - Trusted Medicines &amp; Pharmaceutical Products</title>
+    <meta data-static-seo name="description" content="CureNeed supplies trusted branded generic medicines from verified Indian manufacturers to buyers in the USA, UK, Canada and Australia. Request a free quote." />
+    <link data-static-seo rel="canonical" href="https://www.cureneed.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f7d54" />
+
+    <meta data-static-seo property="og:site_name" content="CureNeed" />
+    <meta data-static-seo property="og:type" content="website" />
+    <meta data-static-seo property="og:title" content="CureNeed - Trusted Medicines &amp; Pharmaceutical Products" />
+    <meta data-static-seo property="og:description" content="Branded generic medicines from established Indian manufacturers for buyers in the USA, UK, Canada and Australia. Request a free quote." />
+    <meta data-static-seo property="og:url" content="https://www.cureneed.com/" />
+    <meta data-static-seo property="og:image" content="https://www.cureneed.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CureNeed - Trusted medicines. Delivered with clarity." />
+    <meta property="og:locale" content="en_US" />
+    <meta data-static-seo name="twitter:card" content="summary_large_image" />
+    <meta data-static-seo name="twitter:title" content="CureNeed - Trusted Medicines &amp; Pharmaceutical Products" />
+    <meta data-static-seo name="twitter:description" content="Branded generic medicines from established Indian manufacturers for buyers in the USA, UK, Canada and Australia. Request a free quote." />
+    <meta data-static-seo name="twitter:image" content="https://www.cureneed.com/og-image.png" />
+
+    <!-- Square icons: Google shows the favicon next to search results (needs a square image, 48px or larger). -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Who CureNeed is, for Google's knowledge panel and sitelinks search box. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.cureneed.com/#organization",
+            "name": "CureNeed",
+            "url": "https://www.cureneed.com/",
+            "logo": "https://www.cureneed.com/icon-512.png",
+            "image": "https://www.cureneed.com/og-image.png",
+            "slogan": "Trust in every dose",
+            "description": "India-based supplier of branded generic medicines from established Indian manufacturers, serving buyers in the USA, UK, Canada, Australia and other countries on a quote-first basis.",
+            "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+            "areaServed": [
+              { "@type": "Country", "name": "United States" },
+              { "@type": "Country", "name": "United Kingdom" },
+              { "@type": "Country", "name": "Canada" },
+              { "@type": "Country", "name": "Australia" },
+              { "@type": "Country", "name": "New Zealand" },
+              { "@type": "Country", "name": "India" }
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "cureneed@gmail.com",
+              "telephone": "+91-77190-82210",
+              "availableLanguage": ["English", "Hindi"],
+              "areaServed": ["US", "GB", "CA", "AU", "NZ", "IN"]
+            },
+            "sameAs": ["https://www.indiamart.com/cureneed/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.cureneed.com/#website",
+            "url": "https://www.cureneed.com/",
+            "name": "CureNeed",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://www.cureneed.com/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": { "@type": "EntryPoint", "urlTemplate": "https://www.cureneed.com/shop?search={search_term_string}" },
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>CureNeed - Trusted Medicines &amp; Pharmaceutical Products</h1>
+      <p>Branded generic medicines from established Indian manufacturers for buyers in the USA, UK, Canada and Australia. Please enable JavaScript to browse the catalogue, or contact us at cureneed@gmail.com.</p>
+      <p><a href="/shop">Shop medicines</a> · <a href="/about">About CureNeed</a> · <a href="/faq">FAQ</a> · <a href="/contact">Contact</a></p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

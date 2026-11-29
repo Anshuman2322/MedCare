@@ -5,7 +5,7 @@ import SEO from '../components/SEO.jsx';
 export default function NotFound() {
   return (
     <div className="bg-white min-h-[70vh] flex items-center">
-      <SEO title="Page Not Found" description="The page you're looking for doesn't exist or may have moved." />
+      <SEO title="Page Not Found" description="The page you're looking for doesn't exist or may have moved." noindex />
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
         <p className="text-emerald-600 font-bold text-sm tracking-widest uppercase mb-3">404</p>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">

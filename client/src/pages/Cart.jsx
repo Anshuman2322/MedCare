@@ -164,6 +164,7 @@ export default function Cart() {
         title="Your Cart"
         description="Review your selected medicines before submitting a combined inquiry or requesting our best available price."
         path="/cart"
+        noindex
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
