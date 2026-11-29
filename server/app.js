@@ -35,6 +35,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+// Browsers that may call this API with credentials. Always an explicit list
+// (never "*"), because the admin login uses a cookie.
+// - CureNeed's own production domains: built in, so the live site keeps working
+//   even if CORS_ORIGINS on the host is incomplete.
+// - Local development servers.
+// - CORS_ORIGINS (comma-separated, scheme included, no trailing slash) adds any
+//   other front end, e.g. a Vercel preview or staging domain.
+const productionOrigins = [
+  'https://cureneed.com',
+  'https://www.cureneed.com',
+  'https://admin.cureneed.com',
+];
 const defaultOrigins = [
   'http://localhost:5173',
   'http://localhost:5174',
@@ -43,9 +55,9 @@ const defaultOrigins = [
 ];
 const envOrigins = (process.env.CORS_ORIGINS || '')
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
-const allowedOrigins = [...new Set([...envOrigins, ...defaultOrigins])];
+const allowedOrigins = [...new Set([...envOrigins, ...productionOrigins, ...defaultOrigins])];
 
 app.set('trust proxy', 1);
 app.use(compression());
