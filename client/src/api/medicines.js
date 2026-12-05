@@ -17,8 +17,11 @@ function buildUrl(path) {
 
 // The home page mounts several components that all load the full list at once
 // (navbar search, brand strip, stats, featured). They share one request while it
-// is in flight; nothing is cached after it settles, so data is never stale.
+// is in flight, and the result is reused for a minute, so moving from the home
+// page to Shop shows products at once instead of fetching the same list again.
 const inFlight = new Map();
+const recent = new Map();
+const REUSE_FOR_MS = 60 * 1000;
 
 export async function fetchMedicines(params = {}) {
   const searchParams = new URLSearchParams();
@@ -28,10 +31,19 @@ export async function fetchMedicines(params = {}) {
 
   const query = searchParams.toString();
   const url = buildUrl(`/api/medicines${query ? `?${query}` : ''}`);
+  const cached = recent.get(url);
+  if (cached && Date.now() - cached.at < REUSE_FOR_MS) {
+    return Array.isArray(cached.data) ? cached.data.slice() : cached.data;
+  }
+
   let request = inFlight.get(url);
   if (!request) {
     request = fetch(url)
       .then(handleResponse)
+      .then((data) => {
+        recent.set(url, { at: Date.now(), data });
+        return data;
+      })
       .finally(() => inFlight.delete(url));
     inFlight.set(url, request);
   }

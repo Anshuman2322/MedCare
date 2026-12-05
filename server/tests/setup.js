@@ -1,5 +1,6 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
+import { clearCatalogueCache } from '../utils/catalogueCache.js';
 
 process.env.NODE_ENV = 'test';
 process.env.LOG_LEVEL = process.env.LOG_LEVEL || 'silent';
@@ -51,6 +52,8 @@ export async function stopTestDb() {
 }
 
 export async function clearCollections() {
+  // Tests write to the database directly, which the catalogue cache would not see.
+  clearCatalogueCache();
   const collections = mongoose.connection.collections;
   await Promise.all(Object.values(collections).map((c) => c.deleteMany({})));
 }

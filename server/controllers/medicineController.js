@@ -6,6 +6,7 @@ import { readFile, writeFile } from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { escapeRegex } from '../utils/sanitize.js';
+import { cachedCatalogue } from '../utils/catalogueCache.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -327,8 +328,12 @@ async function listMedicines(req, res, next, visibility) {
     if (sort === 'price_asc') sortOption = { 'variants.price': 1 };
     if (sort === 'price_desc') sortOption = { 'variants.price': -1 };
 
-    const meds = await Medicine.find(filter).sort(sortOption);
-    res.json(await withRatings(meds));
+    const load = async () => {
+      const meds = await Medicine.find(filter).sort(sortOption);
+      return (await withRatings(meds)).map((m) => (typeof m.toJSON === 'function' ? m.toJSON() : m));
+    };
+    // Only the public catalogue is cached; the admin list always reads the database.
+    res.json(visibility === PUBLIC_MEDICINE_FILTER ? await cachedCatalogue(req.originalUrl, load) : await load());
   } catch (error) {
     next(error);
   }

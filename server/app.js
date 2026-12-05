@@ -20,6 +20,7 @@ import chatRoutes from './routes/chatRoutes.js';
 import reviewRoutes from './routes/reviewRoutes.js';
 import faqRoutes from './routes/faqRoutes.js';
 import testRoutes from './routes/test.routes.js';
+import { clearCatalogueAfterWrite } from './utils/catalogueCache.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { requireDatabase } from './middleware/requireDatabase.js';
 import {
@@ -109,10 +110,10 @@ app.use('/api/inquiry', inquiryLimiter);
 app.use('/api/contact', inquiryLimiter);
 app.use('/api/chat', chatLimiter);
 
-app.use('/api/medicines', requireDatabase, medicineRoutes);
+app.use('/api/medicines', requireDatabase, clearCatalogueAfterWrite, medicineRoutes);
 app.use('/api/upload', uploadRoute);
 app.use('/api/auth', authRoutes);
-app.use('/api/admin', requireDatabase, adminRoutes);
+app.use('/api/admin', requireDatabase, clearCatalogueAfterWrite, adminRoutes);
 app.use('/api/categories', requireDatabase, categoryRoutes);
 app.use('/api/inquiries', inquiryRoutes);
 app.use('/api/inquiry', inquiryRoutes);
