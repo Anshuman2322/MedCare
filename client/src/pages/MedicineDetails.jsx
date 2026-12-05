@@ -362,7 +362,7 @@ export default function MedicineDetails() {
                     width="420"
                     height="420"
                     className="w-full h-auto object-contain rounded-xl bg-gray-50"
-                    loading="lazy"
+                    fetchPriority="high"
                   />
                 ) : (
                   <div className="text-gray-400 text-center py-12">No image</div>

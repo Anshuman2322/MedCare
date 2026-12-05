@@ -239,7 +239,7 @@ const Navbar = () => {
           <div className="flex items-center min-w-0">
             <Link to="/" className="shrink-0 flex items-center hover:opacity-90 transition-opacity duration-200">
               <img
-                src="/logo.png"
+                src="/logo.webp"
                 alt="CureNeed – Trust in Every Dose"
                 width="192"
                 height="128"

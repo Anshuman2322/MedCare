@@ -82,7 +82,7 @@ const Footer = () => {
             className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 ${animationClasses.fadeUp(footerVisible)}`}
           >
             <div className="sm:col-span-2 lg:col-span-1">
-              <img src="/logo.png" alt="CureNeed logo" className="h-[92px] sm:h-[112px] w-auto mb-2" />
+              <img src="/logo.webp" alt="CureNeed logo" className="h-[92px] sm:h-[112px] w-auto mb-2" />
               <p className="text-gray-600 text-sm leading-5 max-w-xs">
                 Branded generic medicines from established Indian manufacturers. Send a free request and get a clear quote.
               </p>
