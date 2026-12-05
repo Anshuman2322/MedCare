@@ -1,5 +1,5 @@
 /* Support launcher: glowing, gently floating button with pulse rings and a
-   "typing" bubble. Motion is switched off for visitors who prefer less motion. */
+   caring-hand-with-pill icon. Motion is switched off for visitors who prefer less motion. */
 .cn-launcher { position: fixed; z-index: 40; display: flex; align-items: center; gap: .75rem; right: 1.25rem; bottom: 5rem; transition: opacity .2s, transform .2s; }
 @media (min-width: 768px) { .cn-launcher { right: 1.5rem; bottom: 1.5rem; } }
 .cn-launcher[data-open="true"] { opacity: 0; transform: scale(.9); pointer-events: none; }
@@ -14,9 +14,14 @@
 .cn-ring.two { animation-delay: 1.2s; }
 .cn-shine { position: absolute; inset: 0; border-radius: 9999px; overflow: hidden; pointer-events: none; }
 .cn-shine::after { content: ""; position: absolute; top: -20%; left: -60%; width: 40%; height: 140%; transform: rotate(20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: cn-shine 4s ease-in-out infinite; }
-.cn-dots { display: flex; gap: 3px; position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); }
-.cn-dots i { height: 5px; width: 5px; border-radius: 9999px; background: #fff; animation: cn-dot 1.2s ease-in-out infinite; }
-.cn-dots i:nth-child(2) { animation-delay: .15s; } .cn-dots i:nth-child(3) { animation-delay: .3s; }
+/* Caring-hand icon: the pill bobs above the palm and a small heart pops now and
+   then; on hover (or keyboard focus) the pill settles into the palm and the heart beats. */
+.cn-hand { position: relative; height: 2.4rem; width: 2.4rem; overflow: visible; }
+.cn-pill-bob { animation: cn-pill-bob 2.2s ease-in-out infinite; }
+.cn-pill-drop { transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+.cn-heart { transform-origin: 7px 5.5px; animation: cn-heart 3s ease-in-out infinite; }
+.cn-fab:is(:hover, :focus-visible) .cn-pill-drop { transform: translateY(2.4px); }
+.cn-fab:is(:hover, :focus-visible) .cn-heart { opacity: 1; animation: cn-beat .9s ease-in-out infinite; }
 .cn-online { position: absolute; right: 2px; top: 2px; height: .85rem; width: .85rem; border-radius: 9999px; background: #4ade80; border: 2px solid #fff; box-shadow: 0 0 8px #4ade80; animation: cn-blink 1.6s ease-in-out infinite; }
 
 .cn-label { display: none; align-items: center; gap: .5rem; white-space: nowrap; border-radius: 9999px; background: #fff; padding: .55rem 1rem; font-size: .875rem; font-weight: 700; color: #065f46; cursor: pointer; border: 1px solid #a7f3d0;
@@ -29,12 +34,14 @@
 @keyframes cn-glow { 0%,100% { filter: drop-shadow(0 0 4px rgba(16,185,129,.5)); } 50% { filter: drop-shadow(0 0 14px rgba(52,211,153,.95)); } }
 @keyframes cn-ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes cn-shine { 0%,55% { left: -60%; } 80%,100% { left: 130%; } }
-@keyframes cn-dot { 0%,60%,100% { transform: translateY(0); opacity: .6; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes cn-pill-bob { 0%,100% { transform: none; } 50% { transform: translateY(-1.8px) rotate(-6deg); } }
+@keyframes cn-heart { 0%,55% { opacity: 0; transform: scale(.3) translateY(2px); } 70% { opacity: 1; transform: scale(1.15); } 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-2px); } }
+@keyframes cn-beat { 0%,100% { transform: scale(1); } 30% { transform: scale(1.25); } }
 @keyframes cn-blink { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
 @keyframes cn-label-in { from { opacity: 0; transform: translateX(14px) scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes cn-nudge { 0%,88%,100% { transform: none; } 92% { transform: translateX(-5px); } 96% { transform: translateX(0); } }
 @keyframes cn-wave { 0%,60%,100% { transform: rotate(0); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } }
-@media (prefers-reduced-motion: reduce) { .cn-fab, .cn-ring, .cn-shine::after, .cn-dots i, .cn-online, .cn-label, .cn-wave { animation: none !important; } .cn-ring { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cn-fab, .cn-ring, .cn-shine::after, .cn-pill-bob, .cn-heart, .cn-online, .cn-label, .cn-wave { animation: none !important; } .cn-ring { display: none; } }
 
 /* Phones: a slightly smaller launcher in the corner (Home is in the header tabs,
    so it no longer has to sit above a floating home button). */

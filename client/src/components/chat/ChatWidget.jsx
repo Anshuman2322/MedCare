@@ -151,14 +151,35 @@ export default function ChatWidget() {
           <span className="cn-ring" aria-hidden="true" />
           <span className="cn-ring two" aria-hidden="true" />
           <span className="cn-shine" aria-hidden="true" />
-          <svg className="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2.5C6.75 2.5 2.5 6.4 2.5 11.2c0 2.45 1.1 4.65 2.9 6.2L4.6 21.4a.6.6 0 00.85.7l3.9-2.1c.85.25 1.75.38 2.65.38 5.25 0 9.5-3.9 9.5-8.7S17.25 2.5 12 2.5z" />
+          {/* Caring hand: a pill floats above an open palm, with a small heart. */}
+          <svg
+            className="cn-hand"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" />
+            <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" />
+            <path d="m2 15 6 6" />
+            <g className="cn-pill-drop" stroke="none">
+              <g className="cn-pill-bob">
+                <g transform="translate(16.4 6.2) rotate(-35)">
+                  <path d="M0-2.2H-2.2a2.2 2.2 0 0 0 0 4.4H0Z" fill="#fff" />
+                  <path d="M0-2.2H2.2a2.2 2.2 0 0 1 0 4.4H0Z" fill="#fbbf24" />
+                </g>
+              </g>
+            </g>
+            <path
+              className="cn-heart"
+              stroke="none"
+              fill="#fecdd3"
+              d="M7 7.6C5.6 6.5 4.6 5.7 4.6 4.7a1.2 1.2 0 0 1 2.4-.4 1.2 1.2 0 0 1 2.4.4c0 1-1 1.8-2.4 2.9Z"
+            />
           </svg>
-          <span className="cn-dots" aria-hidden="true">
-            <i style={{ background: '#059669' }} />
-            <i style={{ background: '#059669' }} />
-            <i style={{ background: '#059669' }} />
-          </span>
           <span className="cn-online" aria-hidden="true" />
           {unread > 0 && !open && (
             <span className="absolute -right-1 -top-1 z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-bold text-white ring-2 ring-white" aria-hidden="true">
